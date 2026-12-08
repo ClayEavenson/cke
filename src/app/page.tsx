@@ -12,6 +12,16 @@ function fmtDate(dateStr: string): string {
   return `${parseInt(m)}/${parseInt(d)}/${y}`;
 }
 
+function formatFeaturedExcerpt(excerpt: string): string {
+  const limit = 160;
+  const ellipsis = "...";
+  const text = excerpt.trim();
+  if (text.length <= limit) return text;
+
+  const boundary = text.slice(0, limit + 1).search(/\s+\S*$/);
+  return boundary > 0 ? text.slice(0, boundary) + ellipsis : ellipsis;
+}
+
 /* ── Types ── */
 interface Post {
   title: string;
@@ -80,7 +90,7 @@ function getAllPosts(): Post[] {
 
     // Use explicit frontmatter excerpt if provided, otherwise derive from content
     const excerpt: string = data.excerpt
-      ? String(data.excerpt).slice(0, 160)
+      ? String(data.excerpt)
       : content
           .replace(/!\[.*?\]\(.*?\)/g, "")
           .replace(/#{1,6}\s+/g, "")
@@ -89,8 +99,7 @@ function getAllPosts(): Post[] {
           .replace(/<[^>]+>/g, "")          // strip HTML / JSX tags
           .split("\n")
           .map((l: string) => l.trim())
-          .filter((l: string) => Boolean(l) && !/^by[:\s]/i.test(l))[0]
-          ?.slice(0, 160) || "";
+          .find((l: string) => Boolean(l) && !/^by[:\s]/i.test(l)) || "";
 
     // Use datetime (with time) when present, else bare date.
     // "2026-06-26T19:00:00" > "2026-06-26" lexicographically, so
@@ -168,8 +177,8 @@ export default function HomePage() {
                   {featured.title}
                 </h2>
                 {featured.excerpt && (
-                  <p className="text-gray-300 text-sm leading-relaxed line-clamp-2 mb-3">
-                    {featured.excerpt}
+                  <p className="text-gray-300 text-sm leading-relaxed line-clamp-2 wrap-normal mb-3">
+                    {formatFeaturedExcerpt(featured.excerpt)}
                   </p>
                 )}
                 <span className="text-xs text-gray-400 font-medium">By Clay</span>
@@ -221,7 +230,7 @@ export default function HomePage() {
                 </h3>
                 {post.excerpt && (
                   <p className="text-gray-500 text-xs leading-relaxed line-clamp-2 mb-3">
-                    {post.excerpt}
+                    {post.excerpt.slice(0, 160)}
                   </p>
                 )}
                 <span className="text-xs text-gray-400 font-medium">By Clay · {fmtDate(post.date)}</span>
