@@ -128,8 +128,9 @@ export async function generateMetadata({
   const socialImageAlt = data.socialImageAlt || ogTitle;
 
   return {
-    title,
+    title: data.seoTitle ?? title,
     description: excerpt,
+    ...(Array.isArray(data.tags) ? { keywords: data.tags } : {}),
     ...(data.noindex ? { robots: { index: false, follow: false } } : {}),
     alternates: {
       canonical: `https://clayknowseverything.com/blog/${slug}`,
@@ -276,7 +277,7 @@ export default async function BlogPostPage({
         <div className="relative w-full h-[420px] md:h-[520px] bg-gray-900 overflow-hidden">
           <Image
             src={getArtVariant(featuredImage, "hero")!}
-            alt={data.title ?? ""}
+            alt={data.featuredImageAlt ?? data.title ?? ""}
             fill
             priority
             sizes="100vw"
