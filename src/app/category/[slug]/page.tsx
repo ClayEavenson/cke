@@ -232,7 +232,7 @@ export default async function CategoryPage({
                   </span>
                 </div>
                 <div className="p-4">
-                  <h3 className="font-[family-name:var(--font-playfair)] text-black text-base font-bold leading-snug mb-2 line-clamp-2">
+                  <h3 className="font-[family-name:var(--font-playfair)] text-black text-base font-bold leading-snug text-balance mb-2 line-clamp-2">
                     {post.title}
                   </h3>
                   {post.excerpt && (

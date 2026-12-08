@@ -176,7 +176,7 @@ export default function BlogIndex({ posts }: Props) {
 
                 {/* Card body */}
                 <div className="p-4">
-                  <h2 className="font-[family-name:var(--font-playfair)] text-black text-base font-bold leading-snug mb-2 line-clamp-2">
+                  <h2 className="font-[family-name:var(--font-playfair)] text-black text-base font-bold leading-snug text-balance mb-2 line-clamp-2">
                     {post.title}
                   </h2>
                   {post.excerpt && (

@@ -304,7 +304,7 @@ export default async function BlogPostPage({
                 ))}
               </div>
             )}
-            <h1 className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl font-bold text-white leading-tight drop-shadow-lg">
+            <h1 className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl font-bold text-white leading-tight text-balance drop-shadow-lg">
               {data.title}
             </h1>
             <p className="text-gray-300 text-sm mt-3 font-medium">
@@ -333,7 +333,7 @@ export default async function BlogPostPage({
               ))}
             </div>
           )}
-          <h1 className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl font-bold text-black leading-tight">
+          <h1 className="font-[family-name:var(--font-playfair)] text-3xl md:text-5xl font-bold text-black leading-tight text-balance">
             {data.title}
           </h1>
           <p className="text-gray-500 text-sm mt-3">By Clay &nbsp;·&nbsp; {fmtDate(data.date)}</p>
@@ -442,7 +442,7 @@ export default async function BlogPostPage({
                     )}
                   </div>
                   <div className="p-4">
-                    <h3 className="font-[family-name:var(--font-playfair)] text-black text-sm font-bold leading-snug line-clamp-2 mb-2">
+                    <h3 className="font-[family-name:var(--font-playfair)] text-black text-sm font-bold leading-snug text-balance line-clamp-2 mb-2">
                       {post.title}
                     </h3>
                     <span className="text-xs text-gray-400">By Clay · {fmtDate(post.date)}</span>

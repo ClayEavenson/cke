@@ -173,7 +173,7 @@ export default function HomePage() {
 
               <div className="absolute bottom-0 left-0 right-0 p-6">
                 <p className="text-gray-400 text-xs mb-2">{fmtDate(featured.date)}</p>
-                <h2 className="font-[family-name:var(--font-playfair)] text-white text-2xl md:text-3xl font-bold leading-snug mb-2">
+                <h2 className="font-[family-name:var(--font-playfair)] text-white text-2xl md:text-3xl font-bold leading-snug text-balance mb-2">
                   {featured.title}
                 </h2>
                 {featured.excerpt && (
@@ -225,7 +225,7 @@ export default function HomePage() {
 
               {/* Card body */}
               <div className="p-4">
-                <h3 className="font-[family-name:var(--font-playfair)] text-black text-base font-bold leading-snug mb-2 line-clamp-2">
+                <h3 className="font-[family-name:var(--font-playfair)] text-black text-base font-bold leading-snug text-balance mb-2 line-clamp-2">
                   {post.title}
                 </h3>
                 {post.excerpt && (
